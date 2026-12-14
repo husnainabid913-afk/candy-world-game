@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+    <title>Candy World Game</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+
+<body>
+    <!-- GAME HEADER -->
+
+<header>
+    <h1>🍬 CANDY WORLD 🍭</h1>
+    <p>Welcome to the Sweetest Puzzle Adventure!</p>
+    <hr>
+</header>
+
+<!-- MAIN MENU -->
+
+<section id="main-menu">
+
+    <h2>🎮 MAIN MENU</h2>
+
+    <div class="menu-buttons">
+
+        <button id="play-button">▶ PLAY GAME</button>
+
+        <button id="leaderboard-button">🏆 LEADERBOARD</button>
+
+        <button id="settings-button">⚙ SETTINGS</button>
+
+    </div>
+
+</section>
+
+    <div class="game-layout">
+
+    <section id="game">
+
+    <h2>🍬 Candy Puzzle Board 🍭</h2>
+
+    <div class="game-info">
+
+        <h3>Level: <span id="level">1</span></h3>
+
+        <h3>Score: <span id="score">0</span></h3>
+
+        <h3>Moves: <span id="moves">30</span></h3>
+
+    </div>
+    <button id="sound-toggle">🔊 Sound ON</button>
+
+<div class="music-controls">
+
+    <button id="music-toggle">🎵 Music OFF</button>
+
+    <div class="music-volume">
+
+        <label for="music-volume">🔊</label>
+
+        <input
+            type="range"
+            id="music-volume"
+            min="0"
+            max="100"
+            value="30"
+        >
+
+    </div>
+
+</div>
+    <!-- LEVEL COMPLETION MESSAGE -->
+
+<div id="game-message">
+    Complete the level to earn stars!
+</div>
+
+<!-- PROGRESS BAR -->
+<div id="progress-container">
+    <div id="progress-bar"></div>
+</div>
+
+<div id="confetti-container"></div>
+
+<div id="board"></div>
+
+</section>
+<!-- LEVEL PROGRESSION -->
+
+<section id="level-system">
+
+    <h2>🏆 Level Progress</h2>
+
+    <h3>Current Level:
+        <span id="current-level">1</span>
+    </h3>
+
+    <h3>Target Score:
+        <span id="target-score">500</span>
+    </h3>
+
+    <h3>Progress:
+    <span id="progress">0%</span>
+</h3>
+
+    <button id="restart-button">
+        Restart Level
+    </button>
+
+    <button id="next-button" disabled>
+        Next Level 🔒
+    </button>
+
+</section>
+    </div>
+
+<!-- LEADERBOARD -->
+
+<section id="leaderboard-section">
+
+    <h2>🏆 LEADERBOARD</h2>
+    <div class="leaderboard-controls">
+
+    <button id="refresh-leaderboard">
+        🔄 REFRESH
+    </button>
+
+    <button type="button" id="reset-game-data">
+        🗑 RESET GAME DATA
+    </button>
+
+</div>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Level</th>
+                <th>Stars</th>
+            </tr>
+        </thead>
+
+        <tbody id="leaderboard-list">
+
+            <tr>
+                <td>1</td>
+                <td>Candy Player</td>
+                <td>1</td>
+                <td>0 ⭐</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+        <hr>
+        <!-- SETTINGS -->
+
+        <section>
+
+            <h2>⚙ Game Settings</h2>
+
+            <form id="settings-form">
+
+    <label>Player Name:</label>
+
+    <input
+        type="text"
+        id="player-name-input"
+        placeholder="Enter your name"
+    >
+
+    <br><br>
+
+    <label>Sound:</label>
+
+    <input
+        type="checkbox"
+        id="settings-sound"
+        checked
+    >
+
+    <br><br>
+
+    <label>Music:</label>
+
+    <input
+        type="checkbox"
+        id="settings-music"
+    >
+
+    <br><br>
+
+    <button type="button" id="save-settings">
+        Save Settings
+    </button>
+
+</form>
+
+        </section>
+        
+<!-- PLAYER PROFILE -->
+
+<section id="player-profile">
+
+    <h2>👤 PLAYER PROFILE</h2>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            🎮
+        </div>
+
+        <h3 id="player-name-display">Candy Player</h3>
+
+        <p class="profile-subtitle">Candy World Player</p>
+
+        <div class="profile-stats">
+
+            <div class="profile-stat">
+                <span>🏆</span>
+                <h3 id="profile-level">1</h3>
+                <p>Current Level</p>
+            </div>
+
+            <div class="profile-stat">
+                <span>⭐</span>
+                <h3 id="total-stars">0</h3>
+                <p>Total Stars</p>
+            </div>
+
+            <div class="profile-stat">
+                <span>🎯</span>
+                <h3 id="completed-levels">0</h3>
+                <p>Completed</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+         <!-- GAME RULES -->
+
+        <section>
+
+            <h2>📖 Game Rules</h2>
+
+            <ol>
+
+                <li>Match at least 3 identical candies.</li>
+
+                <li>Complete the required target score.</li>
+
+                <li>Finish the level within limited moves.</li>
+
+                <li>Earn stars according to your performance.</li>
+
+                <li>Pass the current level to unlock the next.</li>
+
+            </ol>
+
+        </section>
+        <section id="level-selection">
+    <h2>🗺️ Select Your Level</h2>
+    <div id="level-buttons"></div>
+</section>
+<hr>
+ <!-- CANDY COLLECTION -->
+
+        <section>
+
+            <h2>🍭 Candy Collection</h2>
+
+            <p>Choose your favorite candy:</p>
+
+            <p>
+                🍬 🍭 🍫 🍩 🍪 🍰
+            </p>
+
+        </section>
+        <hr>
+  <!-- GAME INFORMATION -->
+
+        <section>
+
+            <h2>🌈 About The Game</h2>
+
+            <p>
+                Welcome to Candy World!
+                Match colorful candies,
+                earn points and complete levels.
+            </p>
+
+            <ul>
+
+                <li>1 Billion Levels</li>
+
+                <li>Colorful Candy Puzzles</li>
+
+                <li>Increasing Difficulty</li>
+
+                <li>Special Candy Boosters</li>
+
+                <li>Stars and Rewards</li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <hr>
+
+        <h3>🍬 Candy World 🍬</h3>
+
+        <p>Enjoy Your Sweet Adventure!</p>
+
+        <p>© 2026 Candy World Game</p>
+
+    </footer>
+
+<!-- GAME SOUND EFFECTS -->
+<audio id="match-sound" src="sounds/match.mp3" preload="auto"></audio>
+
+<audio id="win-sound" src="sounds/win.mp3" preload="auto"></audio>
+<!-- BACKGROUND MUSIC -->
+
+<audio id="background-music"
+       src="sounds/music.mp3"
+       loop
+       preload="auto"></audio>
+
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
