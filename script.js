@@ -702,6 +702,7 @@ function checkGameStatus() {
         document.getElementById("next-button").disabled = false;
 
         createLevelButtons();
+        savePlayerData();
 
         if (firstCompletion) {
             playWinSound();
@@ -947,6 +948,15 @@ function saveLeaderboardRecord() {
         "candyWorldLeaderboard",
         JSON.stringify(players)
     );
+    // SAVE LEADERBOARD DATA IN FIREBASE
+
+savePlayerData()
+    .then(() => {
+        console.log("Leaderboard Saved in Firebase!");
+    })
+    .catch(error => {
+        console.error("Leaderboard Firebase Error:", error);
+    });
 }
 
 // UPDATE LEADERBOARD
@@ -1060,6 +1070,40 @@ if (resetGameData) {
             location.reload();
         }
     });
+}
+// SAVE PLAYER DATA TO FIRESTORE
+
+async function savePlayerData() {
+
+    const auth = window.firebaseAuth;
+    const db = window.firebaseDB;
+
+    if (!auth || !auth.currentUser || !db) {
+        console.log("Firebase not ready!");
+        return;
+    }
+
+    const { doc, setDoc } = await import(
+        "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js"
+    );
+
+    const playerName =
+        localStorage.getItem("candyWorldPlayerName") || "Candy Player";
+
+    const level =
+        Number(localStorage.getItem("candyWorldLevel")) || 1;
+
+    const stars =
+        Number(localStorage.getItem("candyWorldTotalStars")) || 0;
+
+    await setDoc(doc(db, "players", auth.currentUser.uid), {
+        name: playerName,
+        level: level,
+        stars: stars,
+        updatedAt: new Date()
+    }, { merge: true });
+
+    console.log("Player Data Saved Successfully!");
 }
 
 
